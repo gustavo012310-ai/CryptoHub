@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoHub - Seu Portal de Criptomoedas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #ec4899;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f3f4f6;
+            --bg-tertiary: #e5e7eb;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-tertiary: #9ca3af;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-secondary);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: var(--bg-tertiary);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 5%;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,112C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease 0.4s both;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .crypto-chart {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 5%;
+            background: var(--bg-secondary);
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+        }
+
+        .testimonial-content {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info span {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        /* Plans Section */
+        .plans {
+            padding: 4rem 5%;
+            background: var(--bg-primary);
+        }
+
+        .plans-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .plan-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .plan-card.featured {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .plan-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.3rem 3rem;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .plan-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .plan-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .plan-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .plan-features li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .plan-features i {
+            color: var(--primary-color);
+        }
+
+        .plan-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .plan-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Calculator */
+        .calculator {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .calculator h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .calculate-button {
+            grid-column: span 2;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calculate-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .result h4 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mentorship Section */
+        .mentorship {
+            padding: 4rem 5%;
+            background: var(--bg-primary);
+        }
+
+        .mentorship-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .mentorship-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .mentorship-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .mentorship-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mentorship-info p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            padding: 0.8rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .benefits-list i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .schedule-table {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .schedule-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .schedule-table td {
+            padding: 1rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .schedule-table tr:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .schedule-button {
+            padding: 0.5rem 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Video Section */
+        .videos {
+            padding: 4rem 5%;
+            background: var(--bg-secondary);
+        }
+
+        .videos-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            padding-bottom: 56.25%;
+            background: var(--bg-tertiary);
+        }
+
+        .video-thumbnail img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(99, 102, 241, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: var(--primary-color);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-info {
+            padding: 1.5rem;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .live-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        /* Tools Section */
+        .tools {
+            padding: 4rem 5%;
+            background: var(--bg-primary);
+        }
+
+        .tools-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .tool-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tool-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .tool-button {
+            padding: 0.5rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tool-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* TradingView Widget */
+        .tradingview-widget {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tradingview-widget h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .chart-container {
+            height: 400px;
+            background: var(--bg-primary);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        /* Community Section */
+        .community {
+            padding: 4rem 5%;
+            background: var(--bg-secondary);
+        }
+
+        .community-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .community-card {
+            background: var(--bg-primary);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .community-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .leaderboard {
+            margin-top: 2rem;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            transform: translateX(5px);
+            background: var(--bg-tertiary);
+        }
+
+        .leaderboard-rank {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            width: 40px;
+        }
+
+        .leaderboard-info {
+            flex: 1;
+            margin-left: 1rem;
+        }
+
+        .leaderboard-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .leaderboard-points {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .leaderboard-badge {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Blog Section */
+        .blog {
+            padding: 4rem 5%;
+            background: var(--bg-primary);
+        }
+
+        .blog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .blog-excerpt {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .read-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 5%;
+            background: var(--bg-secondary);
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            padding: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-details i {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            width: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-tertiary);
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            padding: 0.5rem 0;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .newsletter-button {
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-tertiary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .plans-grid,
+            .testimonials-grid,
+            .video-grid,
+            .tools-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mentorship-grid,
+            .community-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+
+            .calculate-button {
+                grid-column: span 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-coins"></i>
+                CryptoHub
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#plans">Planos</a></li>
+                <li><a href="#mentorship">Mentorias</a></li>
+                <li><a href="#videos">Aulas</a></li>
+                <li><a href="#tools">Ferramentas</a></li>
+                <li><a href="#community">Comunidade</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contato</a></li>
+                <li>
+                    <button class="theme-toggle" onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </button>
+                </li>
+            </ul>
+            <button class="mobile-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Aprenda, Invista e Cresça no Mundo das Criptomoedas</h1>
+                <p>Transforme seu conhecimento em lucro com as melhores ferramentas e mentorias do mercado</p>
+                <a href="#plans" class="cta-button">Comece Agora</a>
+            </div>
+            <div class="hero-image">
+                <div class="crypto-chart">
+                    <canvas id="heroChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="testimonials-container">
+            <h2 class="section-title">O Que Nossos Alunos Dizem</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Graças à CryptoHub, consegui multiplicar meu investimento em 5x em apenas 6 meses. As mentorias foram fundamentais!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-info">
+                            <h4>João Dias</h4>
+                            <span>Investidor Intermediário</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Comecei do zero e hoje já tenho uma carteira diversificada. O conteúdo é didático e as ferramentas são incríveis!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MS</div>
+                        <div class="author-info">
+                            <h4>Maria Silva</h4>
+                            <span>Investidora Iniciante</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "As videoaulas ao vivo e a comunidade VIP me deram a confiança necessária para operar com segurança."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PC</div>
+                        <div class="author-info">
+                            <h4>Pedro Costa</h4>
+                            <span>Trader Avançado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section class="plans" id="plans">
+        <div class="plans-container">
+            <h2 class="section-title">Planos de Carteira Recomendados</h2>
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="plan-title">Iniciante</h3>
+                        <div class="plan-price">R$ 99/mês</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Bitcoin (40%)</li>
+                        <li><i class="fas fa-check"></i> Ethereum (30%)</li>
+                        <li><i class="fas fa-check"></i> Cardano (20%)</li>
+                        <li><i class="fas fa-check"></i> Stablecoins (10%)</li>
+                        <li><i class="fas fa-check"></i> Potencial: 2-3x ao ano</li>
+                        <li><i class="fas fa-check"></i> Suporte via chat</li>
+                    </ul>
+                    <button class="plan-button" onclick="showPlanDetails('iniciante')">Saiba Mais</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="plan-badge">MAIS POPULAR</div>
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="plan-title">Intermediário</h3>
+                        <div class="plan-price">R$ 299/mês</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Bitcoin (25%)</li>
+                        <li><i class="fas fa-check"></i> Ethereum (25%)</li>
+                        <li><i class="fas fa-check"></i> Solana (15%)</li>
+                        <li><i class="fas fa-check"></i> Polkadot (15%)</li>
+                        <li><i class="fas fa-check"></i> DeFi Tokens (20%)</li>
+                        <li><i class="fas fa-check"></i> Potencial: 5-8x ao ano</li>
+                        <li><i class="fas fa-check"></i> Mentoria semanal</li>
+                    </ul>
+                    <button class="plan-button" onclick="showPlanDetails('intermediario')">Saiba Mais</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <div class="plan-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="plan-title">Avançado</h3>
+                        <div class="plan-price">R$ 599/mês</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Bitcoin (15%)</li>
+                        <li><i class="fas fa-check"></i> Ethereum (20%)</li>
+                        <li><i class="fas fa-check"></i> Altcoins selecionadas (35%)</li>
+                        <li><i class="fas fa-check"></i> NFTs (10%)</li>
+                        <li><i class="fas fa-check"></i> Yield Farming (20%)</li>
+                        <li><i class="fas fa-check"></i> Potencial: 10-20x ao ano</li>
+                        <li><i class="fas fa-check"></i> Mentoria personalizada</li>
+                    </ul>
+                    <button class="plan-button" onclick="showPlanDetails('avancado')">Saiba Mais</button>
+                </div>
+            </div>
+
+            <!-- Investment Calculator -->
+            <div class="calculator">
+                <h3>Calculadora de Investimento</h3>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label>Valor Inicial (R$)</label>
+                        <input type="number" id="initialAmount" placeholder="1000" value="1000">
+                    </div>
+                    <div class="form-group">
+                        <label>Aporte Mensal (R$)</label>
+                        <input type="number" id="monthlyAmount" placeholder="500" value="500">
+                    </div>
+                    <div class="form-group">
+                        <label>Período (meses)</label>
+                        <input type="number" id="period" placeholder="12" value="12">
+                    </div>
+                    <div class="form-group">
+                        <label>Rendimento Mensal (%)</label>
+                        <input type="number" id="returnRate" placeholder="10" value="10" step="0.1">
+                    </div>
+                    <button class="calculate-button" onclick="calculateInvestment()">Calcular Retorno</button>
+                </div>
+                <div class="result" id="calculationResult" style="display: none;">
+                    <h4>Resultado Projetado</h4>
+                    <div class="result-value" id="resultValue">R$ 0,00</div>
+                    <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                        Total investido: <span id="totalInvested">R$ 0,00</span> | 
+                        Lucro: <span id="totalProfit">R$ 0,00</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mentorship Section -->
+    <section class="mentorship" id="mentorship">
+        <div class="mentorship-container">
+            <h2 class="section-title">Mentorias Personalizadas</h2>
+            <div class="mentorship-grid">
+                <div class="mentorship-info">
+                    <h2>Acelere Seu Aprendizado</h2>
+                    <p>Receba orientação direta de especialistas com anos de experiência no mercado de criptomoedas.</p>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Sessões 1-on-1 semanais</li>
+                        <li><i class="fas fa-check-circle"></i> Análise personalizada da sua carteira</li>
+                        <li><i class="fas fa-check-circle"></i> Estratégias de trading exclusivas</li>
+                        <li><i class="fas fa-check-circle"></i> Acesso a grupo VIP no Discord</li>
+                        <li><i class="fas fa-check-circle"></i> Certificado de conclusão</li>
+                    </ul>
+                </div>
+                <div class="schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Horário</th>
+                                <th>Mentor</th>
+                                <th>Especialidade</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Seg 14:00</td>
+                                <td>Carlos Silva</td>
+                                <td>Trading Técnico</td>
+                                <td><button class="schedule-button" onclick="scheduleMentoring('Carlos Silva')">Agendar</button></td>
+                            </tr>
+                            <tr>
+                                <td>Ter 16:00</td>
+                                <td>Ana Costa</td>
+                                <td>DeFi & Yield</td>
+                                <td><button class="schedule-button" onclick="scheduleMentoring('Ana Costa')">Agendar</button></td>
+                            </tr>
+                            <tr>
+                                <td>Qua 10:00</td>
+                                <td>Pedro Santos</td>
+                                <td>NFTs & Metaverso</td>
+                                <td><button class="schedule-button" onclick="scheduleMentoring('Pedro Santos')">Agendar</button></td>
+                            </tr>
+                            <tr>
+                                <td>Qui 18:00</td>
+                                <td>Maria Lima</td>
+                                <td>Análise Fundamental</td>
+                                <td><button class="schedule-button" onclick="scheduleMentoring('Maria Lima')">Agendar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="videos" id="videos">
+        <div class="videos-container">
+            <h2 class="section-title">Videoaulas ao Vivo</h2>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://picsum.photos/seed/crypto1/400/225.jpg" alt="Análise Técnica">
+                        <div class="play-button" onclick="playVideo('analise-tecnica')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Análise Técnica Avançada</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-calendar"></i> Hoje, 20:00</span>
+                            <span class="live-badge">AO VIVO</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://picsum.photos/seed/crypto2/400/225.jpg" alt="DeFi">
+                        <div class="play-button" onclick="playVideo('defi-basico')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">DeFi: O Básico para Iniciantes</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-calendar"></i> Amanhã, 19:00</span>
+                            <span><i class="fas fa-users"></i> 234 inscritos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://picsum.photos/seed/crypto3/400/225.jpg" alt="NFTs">
+                        <div class="play-button" onclick="playVideo('nfts-2024')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">NFTs: Tendências 2024</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-calendar"></i> Sex, 21:00</span>
+                            <span><i class="fas fa-users"></i> 156 inscritos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://picsum.photos/seed/crypto4/400/225.jpg" alt="Trading">
+                        <div class="play-button" onclick="playVideo('trading-psicologia')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Psicologia do Trading</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-calendar"></i> Sáb, 15:00</span>
+                            <span><i class="fas fa-users"></i> 89 inscritos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://picsum.photos/seed/crypto5/400/225.jpg" alt="Segurança">
+                        <div class="play-button" onclick="playVideo('seguranca-carteira')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Segurança de Carteiras</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-calendar"></i> Dom, 18:00</span>
+                            <span><i class="fas fa-users"></i> 201 inscritos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://picsum.photos/seed/crypto6/400/225.jpg" alt="Investimentos">
+                        <div class="play-button" onclick="playVideo('long-term')">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">Estratégias Long Term</h3>
+                        <div class="video-meta">
+                            <span><i class="fas fa-calendar"></i> Seg, 17:00</span>
+                            <span><i class="fas fa-users"></i> 178 inscritos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+        <div class="tools-container">
+            <h2 class="section-title">Ferramentas e Recursos</h2>
+            <div class="tools-grid">
+                <div class="tool-card" onclick="openTool('tracker')">
+                    <div class="tool-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="tool-title">Rastreador de Carteira</h3>
+                    <p class="tool-description">Acompanhe o valor da sua carteira em tempo real</p>
+                    <button class="tool-button">Abrir Ferramenta</button>
+                </div>
+
+                <div class="tool-card" onclick="openTool('converter')">
+                    <div class="tool-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="tool-title">Conversor de Moedas</h3>
+                    <p class="tool-description">Converta criptomoedas para real/dólar</p>
+                    <button class="tool-button">Abrir Ferramenta</button>
+                </div>
+
+                <div class="tool-card" onclick="openTool('dashboard')">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="tool-title">Dashboard Analítico</h3>
+                    <p class="tool-description">Gráficos dinâmicos e análises detalhadas</p>
+                    <button class="tool-button">Abrir Ferramenta</button>
+                </div>
+
+                <div class="tool-card" onclick="downloadResource('ebook')">
+                    <div class="tool-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="tool-title">E-books Gratuitos</h3>
+                    <p class="tool-description">Guias completos para download</p>
+                    <button class="tool-button">Baixar Agora</button>
+                </div>
+
+                <div class="tool-card" onclick="downloadResource('checklist')">
+                    <div class="tool-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="tool-title">Checklist de Segurança</h3>
+                    <p class="tool-description">Proteja seus investimentos</p>
+                    <button class="tool-button">Baixar Agora</button>
+                </div>
+
+                <div class="tool-card" onclick="openTool('scanner')">
+                    <div class="tool-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3 class="tool-title">Scanner de Oportunidades</h3>
+                    <p class="tool-description">Encontre as melhores altcoins</p>
+                    <button class="tool-button">Abrir Ferramenta</button>
+                </div>
+            </div>
+
+            <!-- TradingView Widget -->
+            <div class="tradingview-widget">
+                <h3>Gráficos em Tempo Real - TradingView</h3>
+                <div class="chart-container">
+                    <canvas id="tradingviewChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community" id="community">
+        <div class="community-container">
+            <h2 class="section-title">Comunidade VIP</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <h3>Estatísticas da Comunidade</h3>
+                    <div class="community-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">5,234</div>
+                            <div class="stat-label">Membros Ativos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">892</div>
+                            <div class="stat-label">Traders Profissionais</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Sinais Diários</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Suporte Online</div>
+                        </div>
+                    </div>
+                    <button class="plan-button" onclick="joinCommunity()">
+                        <i class="fab fa-discord"></i> Entrar no Discord
+                    </button>
+                </div>
+
+                <div class="community-card">
+                    <h3>Ranking Semanal</h3>
+                    <div class="leaderboard">
+                        <div class="leaderboard-item">
+                            <div class="leaderboard-rank">🥇</div>
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">CryptoKing</div>
+                                <div class="leaderboard-points">2,450 pontos</div>
+                            </div>
+                            <div class="leaderboard-badge">Master</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="leaderboard-rank">🥈</div>
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">BitcoinBull</div>
+                                <div class="leaderboard-points">2,120 pontos</div>
+                            </div>
+                            <div class="leaderboard-badge">Expert</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="leaderboard-rank">🥉</div>
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">EtherWhale</div>
+                                <div class="leaderboard-points">1,890 pontos</div>
+                            </div>
+                            <div class="leaderboard-badge">Advanced</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="leaderboard-rank">4</div>
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">DeFiMaster</div>
+                                <div class="leaderboard-points">1,650 pontos</div>
+                            </div>
+                            <div class="leaderboard-badge">Pro</div>
+                        </div>
+                        <div class="leaderboard-item">
+                            <div class="leaderboard-rank">5</div>
+                            <div class="leaderboard-info">
+                                <div class="leaderboard-name">AltcoinHunter</div>
+                                <div class="leaderboard-points">1,420 pontos</div>
+                            </div>
+                            <div class="leaderboard-badge">Rising Star</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog" id="blog">
+        <div class="blog-container">
+            <h2 class="section-title">Blog e Notícias</h2>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://picsum.photos/seed/blog1/400/200.jpg" alt="Bitcoin">
+                        <span class="blog-category">Análise</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Bitcoin atinge nova máxima histórica</h3>
+                        <p class="blog-excerpt">O Bitcoin superou a marca de $70.000 pela primeira vez, impulsionado pela aprovação dos ETFs nos EUA...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 2 horas atrás</span>
+                            <a href="#" class="read-more">Ler mais →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://picsum.photos/seed/blog2/400/200.jpg" alt="Ethereum">
+                        <span class="blog-category">Tutorial</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Guia completo sobre staking de Ethereum</h3>
+                        <p class="blog-excerpt">Aprenda passo a passo como fazer staking de ETH e ganhar recompensas na rede Ethereum 2.0...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 5 horas atrás</span>
+                            <a href="#" class="read-more">Ler mais →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://picsum.photos/seed/blog3/400/200.jpg" alt="DeFi">
+                        <span class="blog-category">DeFi</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">As melhores plataformas DeFi de 2024</h3>
+                        <p class="blog-excerpt">Conheça as plataformas mais seguras e rentáveis para yield farming e empréstimos DeFi...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 1 dia atrás</span>
+                            <a href="#" class="read-more">Ler mais →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://picsum.photos/seed/blog4/400/200.jpg" alt="NFT">
+                        <span class="blog-category">NFTs</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Como avaliar NFTs antes de comprar</h3>
+                        <p class="blog-excerpt">Descubra os critérios essenciais para analisar o potencial de um NFT antes de investir...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 2 dias atrás</span>
+                            <a href="#" class="read-more">Ler mais →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://picsum.photos/seed/blog5/400/200.jpg" alt="Segurança">
+                        <span class="blog-category">Segurança</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Proteja suas criptomoedas contra hackers</h3>
+                        <p class="blog-excerpt">Dicas essenciais de segurança para manter seus ativos digitais protegidos contra fraudes...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 3 dias atrás</span>
+                            <a href="#" class="read-more">Ler mais →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://picsum.photos/seed/blog6/400/200.jpg" alt="Altcoins">
+                        <span class="blog-category">Altcoins</span>
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">5 altcoins promissoras para este mês</h3>
+                        <p class="blog-excerpt">Análise detalhada das criptomoedas com maior potencial de valorização no curto prazo...</p>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 4 dias atrás</span>
+                            <a href="#" class="read-more">Ler mais →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Fale Conosco</h2>
+                    <p>Tem alguma dúvida ou precisa de ajuda? Nossa equipe está sempre pronta para atender você!</p>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>suporte@cryptohub.com.br</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+55 (11) 98765-4321</span>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <span>+55 (11) 98765-4321</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>São Paulo, SP - Brasil</span>
+                        </li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome</label>
+                            <input type="text" required placeholder="Seu nome completo">
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" required placeholder="seu@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Assunto</label>
+                        <input type="text" required placeholder="Sobre o que você quer falar?">
+                    </div>
+                    <div class="form-group">
+                        <label>Mensagem</label>
+                        <textarea required placeholder="Digite sua mensagem aqui..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CryptoHub</h3>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">
+                    Seu portal completo para o mundo das criptomoedas. Aprenda, invista e cresça com a gente.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="#plans">Planos</a></li>
+                    <li><a href="#mentorship">Mentorias</a></li>
+                    <li><a href="#videos">Videoaulas</a></li>
+                    <li><a href="#tools">Ferramentas</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Recursos</h3>
+                <ul>
+                    <li><a href="#">E-books</a></li>
+                    <li><a href="#">Webinars</a></li>
+                    <li><a href="#">Calculadoras</a></li>
+                    <li><a href="#">API Documentation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Receba dicas e análises exclusivas
+                </p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="Seu e-mail" required>
+                    <button type="submit" class="newsletter-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CryptoHub. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Título</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Mensagem</span>
+    </div>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('theme-icon').className = 'fas fa-sun';
+            }
+            initCharts();
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Investment Calculator
+        function calculateInvestment() {
+            const initial = parseFloat(document.getElementById('initialAmount').value) || 0;
+            const monthly = parseFloat(document.getElementById('monthlyAmount').value) || 0;
+            const months = parseInt(document.getElementById('period').value) || 0;
+            const rate = parseFloat(document.getElementById('returnRate').value) || 0;
+            
+            let total = initial;
+            let invested = initial;
+            
+            for (let i = 1; i <= months; i++) {
+                total = total * (1 + rate/100) + monthly;
+                invested += monthly;
+            }
+            
+            const profit = total - invested;
+            
+            document.getElementById('resultValue').textContent = `R$ ${total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+            document.getElementById('totalInvested').textContent = `R$ ${invested.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+            document.getElementById('totalProfit').textContent = `R$ ${profit.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+            document.getElementById('calculationResult').style.display = 'block';
+            
+            showToast('Cálculo realizado com sucesso!', 'success');
+        }
+
+        // Show Plan Details
+        function showPlanDetails(plan) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            const plans = {
+                iniciante: {
+                    title: 'Plano Iniciante',
+                    content: `
+                        <h4>Detalhes do Plano</h4>
+                        <p>Perfeito para quem está começando no mundo das criptomoedas.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Acesso a todos os cursos básicos</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Suporte via chat 24/7</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> E-books exclusivos</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Comunidade no Discord</li>
+                        </ul>
+                        <button class="plan-button" style="margin-top: 1.5rem;" onclick="closeModal(); showToast('Plano selecionado com sucesso!', 'success');">
+                            Assinar Agora
+                        </button>
+                    `
+                },
+                intermediario: {
+                    title: 'Plano Intermediário',
+                    content: `
+                        <h4>Detalhes do Plano</h4>
+                        <p>Para quem já tem conhecimento e busca otimizar seus investimentos.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Todos os benefícios do plano Iniciante</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Mentoria semanal em grupo</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Sinais de trading diários</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Acesso ao grupo VIP</li>
+                        </ul>
+                        <button class="plan-button" style="margin-top: 1.5rem;" onclick="closeModal(); showToast('Plano selecionado com sucesso!', 'success');">
+                            Assinar Agora
+                        </button>
+                    `
+                },
+                avancado: {
+                    title: 'Plano Avançado',
+                    content: `
+                        <h4>Detalhes do Plano</h4>
+                        <p>O plano completo para traders e investidores experientes.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 1rem;">
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Todos os benefícios dos planos anteriores</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Mentoria 1-on-1 personalizada</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Acesso antecipado a novas funcionalidades</li>
+                            <li style="padding: 0.5rem 0;"><i class="fas fa-check" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Estratégias exclusivas</li>
+                        </ul>
+                        <button class="plan-button" style="margin-top: 1.5rem;" onclick="closeModal(); showToast('Plano selecionado com sucesso!', 'success');">
+                            Assinar Agora
+                        </button>
+                    `
+                }
+            };
+            
+            modalTitle.textContent = plans[plan].title;
+            modalBody.innerHTML = plans[plan].content;
+            modal.classList.add('active');
+        }
+
+        // Schedule Mentoring
+        function scheduleMentoring(mentor) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = `Agendar Mentoria com ${mentor}`;
+            modalBody.innerHTML = `
+                <form onsubmit="confirmMentoring(event, '${mentor}')">
+                    <div class="form-group">
+                        <label>Seu Nome</label>
+                        <input type="text" required placeholder="Digite seu nome">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Data Desejada</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário Preferido</label>
+                        <select required>
+                            <option value="">Selecione um horário</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Assunto da Mentoria</label>
+                        <textarea required placeholder="Descreva o que você gostaria de abordar na mentoria..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Confirmar Agendamento</button>
+                </form>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function confirmMentoring(event, mentor) {
+            event.preventDefault();
+            closeModal();
+            showToast(`Mentoria com ${mentor} agendada com sucesso!`, 'success');
+        }
+
+        // Play Video
+        function playVideo(videoId) {
+            showToast(`Iniciando vídeo: ${videoId}`, 'info');
+            // Em um site real, aqui abriria o player de vídeo
+        }
+
+        // Open Tool
+        function openTool(toolName) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            const tools = {
+                tracker: {
+                    title: 'Rastreador de Carteira',
+                    content: `
+                        <div style="text-align: center; padding: 2rem;">
+                            <i class="fas fa-wallet" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                            <h4>Conecte sua carteira</h4>
+                            <p style="color: var(--text-secondary); margin: 1rem 0;">Insira o endereço da sua carteira para acompanhar em tempo real</p>
+                            <input type="text" placeholder="0x..." style="width: 100%; padding: 0.8rem; border: 2px solid var(--border-color); border-radius: 10px; margin-bottom: 1rem;">
+                            <button class="plan-button" onclick="showToast('Carteira conectada com sucesso!', 'success')">
+                                Conectar Carteira
+                            </button>
+                        </div>
+                    `
+                },
+                converter: {
+                    title: 'Conversor de Moedas',
+                    content: `
+                        <div style="padding: 1rem;">
+                            <div class="form-group">
+                                <label>De</label>
+                                <select style="width: 100%; padding: 0.8rem; border: 2px solid var(--border-color); border-radius: 10px;">
+                                    <option>Bitcoin (BTC)</option>
+                                    <option>Ethereum (ETH)</option>
+                                    <option>Real (BRL)</option>
+                                    <option>Dólar (USD)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Valor</label>
+                                <input type="number" placeholder="0.00" style="width: 100%; padding: 0.8rem; border: 2px solid var(--border-color); border-radius: 10px;">
+                            </div>
+                            <div class="form-group">
+                                <label>Para</label>
+                                <select style="width: 100%; padding: 0.8rem; border: 2px solid var(--border-color); border-radius: 10px;">
+                                    <option>Real (BRL)</option>
+                                    <option>Dólar (USD)</option>
+                                    <option>Bitcoin (BTC)</option>
+                                    <option>Ethereum (ETH)</option>
+                                </select>
+                            </div>
+                            <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 10px; text-align: center; margin-top: 1rem;">
+                                <h4 style="color: var(--text-secondary);">Resultado</h4>
+                                <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">R$ 0,00</div>
+                            </div>
+                            <button class="plan-button" style="width: 100%; margin-top: 1rem;" onclick="showToast('Conversão realizada!', 'success')">
+                                Converter
+                            </button>
+                        </div>
+                    `
+                },
+                dashboard: {
+                    title: 'Dashboard Analítico',
+                    content: `
+                        <div style="padding: 1rem;">
+                            <canvas id="modalChart" style="max-height: 300px;"></canvas>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 10px; text-align: center;">
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Variação 24h</div>
+                                    <div style="color: #10b981; font-size: 1.3rem; font-weight: bold;">+5.23%</div>
+                                </div>
+                                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 10px; text-align: center;">
+                                    <div style="color: var(--text-secondary); font-size: 0.9rem;">Volume 24h</div>
+                                    <div style="color: var(--text-primary); font-size: 1.3rem; font-weight: bold;">$2.3B</div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                scanner: {
+                    title: 'Scanner de Oportunidades',
+                    content: `
+                        <div style="padding: 1rem;">
+                            <h4 style="margin-bottom: 1rem;">Oportunidades Encontradas</h4>
+                            <div style="max-height: 300px; overflow-y: auto;">
+                                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 10px; margin-bottom: 0.5rem;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong>PEPE</strong>
+                                            <div style="color: var(--text-secondary); font-size: 0.9rem;">Potencial: 3x</div>
+                                        </div>
+                                        <span style="color: #10b981; font-weight: bold;">+45%</span>
+                                    </div>
+                                </div>
+                                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 10px; margin-bottom: 0.5rem;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong>INJ</strong>
+                                            <div style="color: var(--text-secondary); font-size: 0.9rem;">Potencial: 2x</div>
+                                        </div>
+                                        <span style="color: #10b981; font-weight: bold;">+32%</span>
+                                    </div>
+                                </div>
+                                <div style="background: var(--bg-secondary); padding: 1rem; border-radius: 10px; margin-bottom: 0.5rem;">
+                                    <div style="display: flex; justify-content: between; align-items: center;">
+                                        <div>
+                                            <strong>ARB</strong>
+                                            <div style="color: var(--text-secondary); font-size: 0.9rem;">Potencial: 2.5x</div>
+                                        </div>
+                                        <span style="color: #10b981; font-weight: bold;">+28%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="plan-button" style="width: 100%; margin-top: 1rem;" onclick="showToast('Scanner atualizado!', 'success')">
+                                Atualizar Scanner
+                            </button>
+                        </div>
+                    `
+                }
+            };
+            
+            modalTitle.textContent = tools[toolName].title;
+            modalBody.innerHTML = tools[toolName].content;
+            modal.classList.add('active');
+            
+            // Initialize modal chart if needed
+            if (toolName === 'dashboard') {
+                setTimeout(() => {
+                    const ctx = document.getElementById('modalChart');
+                    if (ctx) {
+                        new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+                                datasets: [{
+                                    label: 'Valor da Carteira',
+                                    data: [10000, 12000, 11500, 14000, 16000, 18500],
+                                    borderColor: '#6366f1',
+                                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                                    tension: 0.4
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }, 100);
+            }
+        }
+
+        // Download Resource
+        function downloadResource(resource) {
+            showToast(`Baixando ${resource}...`, 'info');
+            // Em um site real, aqui iniciaria o download do arquivo
+        }
+
+        // Join Community
+        function joinCommunity() {
+            showToast('Redirecionando para o Discord...', 'info');
+            // Em um site real, aqui redirecionaria para o Discord
+        }
+
+        // Submit Contact Form
+        function submitContactForm(event) {
+            event.preventDefault();
+            showToast('Mensagem enviada com sucesso! Entraremos em contato em breve.', 'success');
+            event.target.reset();
+        }
+
+        // Subscribe Newsletter
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            showToast('Inscrição realizada com sucesso! Obrigado por se inscrever.', 'success');
+            event.target.reset();
+        }
+
+        // Modal Functions
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Click outside modal to close
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Toast Notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toast.className = `toast ${type}`;
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'var(--bg-secondary)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+        }
+
+        // Initialize Charts
+        function initCharts() {
+            // Hero Chart
+            const heroCtx = document.getElementById('heroChart');
+            if (heroCtx) {
+                new Chart(heroCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+                        datasets: [{
+                            label: 'BTC/USD',
+                            data: [68000, 68500, 69000, 69500, 70200, 71000],
+                            borderColor: '#ffffff',
+                            backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                }
+                            },
+                            y: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // TradingView Chart
+            const tradingViewCtx = document.getElementById('tradingviewChart');
+            if (tradingViewCtx) {
+                new Chart(tradingViewCtx, {
+                    type: 'candlestick',
+                    data: {
+                        labels: ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'],
+                        datasets: [{
+                            label: 'BTC/USDT',
+                            data: [
+                                {x: '09:00', o: 68000, h: 68500, l: 67800, c: 68300},
+                                {x: '10:00', o: 68300, h: 68800, l: 68100, c: 68600},
+                                {x: '11:00', o: 68600, h: 69200, l: 68400, c: 69000},
+                                {x: '12:00', o: 69000, h: 69500, l: 68800, c: 69300},
+                                {x: '13:00', o: 69300, h: 69800, l: 69100, c: 69600},
+                                {x: '14:00', o: 69600, h: 70200, l: 69400, c: 70000},
+                                {x: '15:00', o: 70000, h: 70800, l: 69800, c: 70500},
+                                {x: '16:00', o: 70500, h: 71200, l: 70300, c: 71000}
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease both';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
